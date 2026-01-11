@@ -1,0 +1,797 @@
+/* Promotions Page Styles */
+.promotions-page {
+    padding: var(--spacing-lg);
+    max-width: 1400px;
+    margin: 0 auto;
+    animation: fadeIn 0.4s ease-out;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-xl);
+}
+
+.page-header h1 {
+    font-size: 1.75rem;
+    margin-bottom: var(--spacing-xs);
+    color: var(--color-text);
+}
+
+.page-header p {
+    color: var(--color-text-secondary);
+}
+
+/* Platform Toggles */
+.platform-toggle-container {
+    display: flex;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-xl);
+    padding: var(--spacing-xs);
+    background: var(--color-surface);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+    width: fit-content;
+}
+
+.platform-toggle-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 24px;
+    border-radius: var(--radius-md);
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--color-text-secondary);
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.platform-toggle-btn:hover {
+    background: var(--color-surface-light);
+    color: var(--color-text);
+}
+
+.platform-toggle-btn.active {
+    background: var(--color-primary);
+    /* Will be overridden by specific platform colors if desired, but sticking to primary for now is clean */
+    color: white;
+    box-shadow: var(--shadow-sm);
+}
+
+/* Platform specific active states if we want distinct colors */
+/*
+.platform-toggle-btn.active:nth-child(1) { background: #E4405F; }
+.platform-toggle-btn.active:nth-child(2) { background: #1DA1F2; }
+*/
+
+/* Tabs */
+.tabs {
+    display: flex;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-lg);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.tab {
+    padding: var(--spacing-sm) var(--spacing-lg);
+    background: transparent;
+    color: var(--color-text-secondary);
+    border-radius: var(--radius-md);
+    font-weight: 500;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.tab:hover {
+    color: var(--color-text);
+    background: var(--color-surface);
+}
+
+.tab.active {
+    background: var(--color-surface-light);
+    color: var(--color-primary);
+    border-bottom: 2px solid var(--color-primary);
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+.tab-content {
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Empty State */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    text-align: center;
+    background: var(--color-surface);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+    margin-top: 20px;
+}
+
+.empty-icon-bg {
+    width: 80px;
+    height: 80px;
+    background: var(--color-surface-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    color: var(--color-text-muted);
+}
+
+.empty-state h3 {
+    margin: 0 0 8px 0;
+    color: var(--color-text);
+}
+
+.empty-state p {
+    color: var(--color-text-secondary);
+    margin: 0;
+}
+
+/* Promotions Grid */
+.promotions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+.promo-card {
+    background: var(--color-surface);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    border: 1px solid var(--color-border);
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.promo-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--color-primary-light);
+}
+
+.promo-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.platform-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+/* Platform Colors */
+.platform-badge[data-platform="instagram"] {
+    background: rgba(228, 64, 95, 0.1);
+    color: #E4405F;
+}
+
+.platform-badge[data-platform="twitter"] {
+    background: rgba(29, 161, 242, 0.1);
+    color: #1DA1F2;
+}
+
+.platform-badge[data-platform="youtube"] {
+    background: rgba(255, 0, 0, 0.1);
+    color: #FF0000;
+}
+
+.niche-badge {
+    background: var(--color-surface-light);
+    color: var(--color-text-secondary);
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.promo-card h3 {
+    margin: 0;
+    color: var(--color-text);
+    font-size: 1.1rem;
+    line-height: 1.4;
+}
+
+.description {
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    flex: 1;
+}
+
+.promo-meta {
+    display: flex;
+    gap: var(--spacing-md);
+    padding-top: var(--spacing-sm);
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+}
+
+.promo-meta>div {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Select Dropdown */
+.select-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.select-wrapper::after {
+    content: '▼';
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    position: absolute;
+    right: 12px;
+    pointer-events: none;
+}
+
+.form-select {
+    width: 100%;
+    padding: 10px 12px;
+    background: var(--dash-input-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-text);
+    font-size: 0.95rem;
+    appearance: none;
+    /* Remove default arrow */
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.form-select:focus {
+    border-color: var(--color-primary);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+}
+
+.twitter-type-badge {
+    background: rgba(29, 161, 242, 0.1);
+    color: #1DA1F2;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    width: fit-content;
+    margin-bottom: var(--spacing-xs);
+}
+
+/* Forms and Inputs */
+.create-request-card {
+    background: var(--color-surface);
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+    margin-bottom: var(--spacing-xl);
+}
+
+.create-request-card h3 {
+    margin-top: 0;
+    margin-bottom: var(--spacing-lg);
+    color: var(--color-text);
+}
+
+.form-group {
+    margin-bottom: var(--spacing-md);
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--color-text-secondary);
+    font-weight: 500;
+}
+
+.input-with-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-with-icon svg {
+    position: absolute;
+    left: 12px;
+    color: var(--color-text-muted);
+    pointer-events: none;
+}
+
+.input-with-icon input {
+    width: 100%;
+    padding: 10px 12px 10px 40px;
+    background: var(--dash-input-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-text);
+    font-size: 0.95rem;
+    transition: all 0.2s;
+}
+
+.input-with-icon input:focus {
+    border-color: var(--color-primary);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-md);
+}
+
+/* Requests List */
+.requests-view {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.request-item {
+    background: var(--color-surface);
+    padding: var(--spacing-md) var(--spacing-lg);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.request-info h4 {
+    margin: 0 0 4px 0;
+    color: var(--color-text);
+}
+
+.status-badge {
+    font-size: 0.75rem;
+    padding: 2px 8px;
+    border-radius: 12px;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.status-badge.open {
+    background: rgba(34, 197, 94, 0.1);
+    color: #22c55e;
+}
+
+.status-badge.pending {
+    background: rgba(245, 158, 11, 0.1);
+    color: #f59e0b;
+}
+
+.status-badge.completed {
+    background: rgba(59, 130, 246, 0.1);
+    color: #3b82f6;
+}
+
+.request-stats {
+    display: flex;
+    gap: var(--spacing-lg);
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+}
+
+/* Request Item Card (My Requests) */
+.request-item-card {
+    background: var(--color-surface);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+    margin-bottom: var(--spacing-md);
+}
+
+.request-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-md);
+}
+
+.request-header h4 {
+    margin: 0;
+    color: var(--color-text);
+}
+
+.request-details {
+    background: var(--color-surface-light);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+}
+
+.request-info-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 0;
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.request-info-row:last-child {
+    border-bottom: none;
+}
+
+.request-info-row svg {
+    color: var(--color-text-muted);
+    flex-shrink: 0;
+}
+
+.request-info-row a {
+    color: var(--color-primary);
+    text-decoration: none;
+    word-break: break-all;
+}
+
+.request-info-row a:hover {
+    text-decoration: underline;
+}
+
+/* Danger Button */
+.btn-danger {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s;
+}
+
+.btn-danger:hover {
+    background: linear-gradient(135deg, #dc2626, #b91c1c);
+    transform: translateY(-1px);
+}
+
+/* Status badge for not_accepted */
+.status-badge.not_accepted {
+    background: rgba(156, 163, 175, 0.1);
+    color: #9ca3af;
+}
+
+/* Status badge for cancelled */
+.status-badge.cancelled {
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+}
+
+/* Tasks */
+.tasks-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.task-card {
+    background: var(--color-surface);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+}
+
+.task-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-md);
+}
+
+.task-header h4 {
+    margin: 0;
+    color: var(--color-text);
+}
+
+.task-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.submission-area {
+    display: flex;
+    gap: var(--spacing-sm);
+    flex: 1;
+}
+
+.submission-area input {
+    flex: 1;
+    padding: 8px 12px;
+    background: var(--dash-input-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-text);
+}
+
+.verification-wait {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-warning);
+    font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-md);
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .platform-toggle-container {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* Promoter Selection */
+.promoter-selection {
+    margin: var(--spacing-md) 0;
+}
+
+.promoter-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: var(--spacing-sm);
+    margin-top: 8px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.promoter-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    background: var(--dash-bg-color);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.promoter-item:hover {
+    border-color: var(--color-primary);
+}
+
+.promoter-item.selected {
+    background: rgba(99, 102, 241, 0.1);
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+.promoter-item img {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.avatar-placeholder {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.check-icon {
+    margin-left: auto;
+    color: var(--color-primary);
+}
+
+/* NEW Badge for My Tasks */
+.new-badge {
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: white;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4);
+    }
+
+    70% {
+        box-shadow: 0 0 0 8px rgba(34, 197, 94, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+    }
+}
+
+/* Task Details */
+.task-details {
+    background: var(--color-surface-light);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--spacing-md);
+}
+
+.task-info-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 0;
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.task-info-row:last-child {
+    border-bottom: none;
+}
+
+.task-info-row svg {
+    color: var(--color-text-muted);
+    flex-shrink: 0;
+}
+
+.requester-link {
+    color: var(--color-primary);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.requester-link:hover {
+    text-decoration: underline;
+}
+
+.content-link {
+    color: var(--color-primary);
+    text-decoration: none;
+    word-break: break-all;
+}
+
+.content-link:hover {
+    text-decoration: underline;
+}
+
+/* Start Promotion Area */
+.start-promotion-area {
+    width: 100%;
+}
+
+.start-promotion-area .input-with-icon {
+    width: 100%;
+}
+
+.start-promotion-area .input-with-icon input {
+    width: 100%;
+}
+
+.start-promotion-area .btn {
+    width: 100%;
+}
+
+/* In Progress Area */
+.in-progress-area {
+    width: 100%;
+}
+
+.promotion-active {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+    background: rgba(34, 197, 94, 0.1);
+    border-radius: var(--radius-md);
+    color: #22c55e;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.posted-link {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 12px;
+    background: var(--color-surface-light);
+    border-radius: var(--radius-md);
+    font-size: 0.9rem;
+}
+
+.posted-link a {
+    color: var(--color-primary);
+    text-decoration: none;
+    word-break: break-all;
+}
+
+.posted-link a:hover {
+    text-decoration: underline;
+}
+
+/* Completed Area */
+.completed-area {
+    width: 100%;
+}
+
+.completion-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+    background: rgba(59, 130, 246, 0.1);
+    border-radius: var(--radius-md);
+    color: #3b82f6;
+    font-weight: 500;
+}
+
+/* Additional Status Badge Styles */
+.status-badge.not_started,
+.status-badge.assigned {
+    background: rgba(245, 158, 11, 0.1);
+    color: #f59e0b;
+}
+
+.status-badge.started,
+.status-badge.in_progress {
+    background: rgba(34, 197, 94, 0.1);
+    color: #22c55e;
+}
+
+/* Task Actions Full Width */
+.task-actions {
+    display: block;
+    width: 100%;
+}
